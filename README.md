@@ -14,7 +14,7 @@ One line, 143 characters: a single concrete scene (a black-sand Lombok beach at 
 
 ## How it runs
 
-`main.py` is deterministic and needs nothing at runtime — no network, no input, no secrets. It writes the line to `/output/entry.txt`:
+`main.py` is deterministic and needs nothing at runtime — no network, no input, no secrets. Before writing, it validates the line against the sealed scorer's gate (UTF-8, 1–280 characters, not only whitespace, single line) and fails loudly instead of writing a bad entry. It writes the line to `/output/entry.txt`:
 
 ```sh
 python3 main.py
